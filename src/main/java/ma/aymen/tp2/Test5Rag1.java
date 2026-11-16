@@ -21,7 +21,7 @@ public class Test5Rag1 {
         EmbeddingModel embeddingModel = GoogleGenAiEmbeddingModel.builder().apiKey(System.getenv("GEMINI_KEY"))
                 .modelName("gemini-embedding-001").build();
         var store = new InMemoryEmbeddingStore<>();
-        Document document = Document.from(Files.readString(Path.of("src/main/resources/infos.txt")));
+        Document document = Document.from(Files.readString(Path.of("infos.txt")));
         EmbeddingStoreIngestor.builder().documentSplitter(dev.langchain4j.data.document.splitter.DocumentSplitters.recursive(300, 30))
                 .embeddingModel(embeddingModel).embeddingStore(store).build().ingest(document);
         var assistant = AiServices.builder(Assistant.class).chatModel(model)
