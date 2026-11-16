@@ -8,7 +8,6 @@ import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.UserMessage;
-import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 
 /** Test 6: PDF RAG with chunking and multi-turn chat. */
@@ -24,7 +23,7 @@ public class Test6Rag2 {
                 .documentSplitter(dev.langchain4j.data.document.splitter.DocumentSplitters.recursive(300, 30))
                 .build().ingest(document);
         var assistant = AiServices.builder(Assistant.class).chatModel(model)
-                .chatMemoryProvider(id -> MessageWindowChatMemory.withMaxMessages(10))
+                .chatMemoryProvider(ModelFactory.memoryProvider(10))
                 .contentRetriever(EmbeddingStoreContentRetriever.from(store, embeddings)).build();
         System.out.println("Posez vos questions (q pour quitter) :");
         try (var input = new java.util.Scanner(System.in)) {

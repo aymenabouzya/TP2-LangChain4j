@@ -9,7 +9,6 @@ import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.UserMessage;
-import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -25,7 +24,7 @@ public class Test5Rag1 {
         EmbeddingStoreIngestor.builder().documentSplitter(dev.langchain4j.data.document.splitter.DocumentSplitters.recursive(300, 30))
                 .embeddingModel(embeddingModel).embeddingStore(store).build().ingest(document);
         var assistant = AiServices.builder(Assistant.class).chatModel(model)
-                .chatMemoryProvider(id -> MessageWindowChatMemory.withMaxMessages(10))
+                .chatMemoryProvider(ModelFactory.memoryProvider(10))
                 .contentRetriever(EmbeddingStoreContentRetriever.from(store, embeddingModel)).build();
         System.out.println(assistant.chat("demo", "Comment s'appelle le chat de Pierre ?"));
     }
