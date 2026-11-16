@@ -20,7 +20,7 @@ public class LlmClient implements Serializable {
         if (key == null || key.isBlank()) throw new IllegalStateException("Configurez GEMINI_KEY dans Payara.");
         var model = GoogleGenAiChatModel.builder().apiKey(key).modelName("gemini-2.5-flash").temperature(0.7).build();
         memory = MessageWindowChatMemory.withMaxMessages(20);
-        assistant = AiServices.builder(Assistant.class).chatModel(model).chatMemory(memory).build();
+        assistant = AiServices.builder(Assistant.class).chatModel(model).chatMemoryProvider(id -> memory).build();
     }
     public void setSystemRole(String role) {
         memory.clear();
